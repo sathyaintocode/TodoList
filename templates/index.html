@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-3 text-center">📚 Study Task Manager</h2>
+<a href="/add" class="btn btn-primary mb-3">+ Add Task</a>
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Title</th>
+            <th>Subject</th>
+            <th>Deadline</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for task in tasks %}
+        <tr class="{% if task.completed %}table-success{% endif %}">
+            <td>{{ task.title }}</td>
+            <td>{{ task.subject }}</td>
+            <td>{{ task.deadline }}</td>
+            <td>{{ 'Completed' if task.completed else 'Pending' }}</td>
+            <td>
+                {% if not task.completed %}
+                <a href="/complete/{{ task.id }}" class="btn btn-success btn-sm">Mark Complete</a>
+                {% endif %}
+                <a href="/delete/{{ task.id }}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
