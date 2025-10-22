@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: study-manager
+  labels:
+    app: study-manager
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: study-manager
+  template:
+    metadata:
+      labels:
+        app: study-manager
+    spec:
+      containers:
+        - name: study-manager
+          image: <your-dockerhub-username>/study-manager:latest
+          ports:
+            - containerPort: 5000
+          env:
+            - name: FLASK_ENV
+              value: "production"
